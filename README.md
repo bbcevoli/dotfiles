@@ -22,6 +22,7 @@ Re-running `install.sh` is safe — it skips anything already installed.
 | `tmux.conf` | Mouse, vim keys, Catppuccin status bar, `Ctrl+A` prefix |
 | `gitconfig` | Git user config |
 | `inputrc` | Aggressive tab completion, no "display all X?" prompts |
+| `shell_options.sh` | History, fzf defaults and env vars for zsh and bash |
 | `ssh_config_template` | SSH template with port forwards for Jupyter/MLflow/TensorBoard |
 | `install.sh` | Installs everything and symlinks configs |
 
@@ -49,3 +50,23 @@ Re-running `install.sh` is safe — it skips anything already installed.
 1. Copy `ssh_config_template` to `~/.ssh/config` and fill in your server details
 2. Connect with `mosh <user>@<server>` instead of `ssh` for persistent sessions
 3. Port forwards for TensorBoard (6006), MLflow (5000), Jupyter (8888) are pre-configured
+
+## Highlights
+
+- `Ctrl+R` / `Ctrl+T` / `Alt+C` — fuzzy history, file and folder search (fzf)
+- `z <part-of-path>` — jump to a frequent folder (zoxide)
+- `mkf` — pick and run a Makefile target (Python template targets) with fzf
+- `fbr` — pick a git branch with fzf; `gnew feat/x` — new branch from latest `development`
+- `fkill` — pick a process with fzf and kill it
+- `sv` — activate `.venv`, creating it with `uv sync` if missing; `mkcd` — make a folder and enter it
+
+## Coding agents
+
+Aliases that change how core commands behave (`rm -i`, `cp -i`, `mv -i`,
+`cd` → zoxide, `cat` → bat, `which`) are only set in interactive terminals, so
+coding agents (Claude Code, Copilot CLI, ...) get plain commands.
+
+## Throwaway workspaces
+
+- If `chsh` isn't allowed, `install.sh` makes interactive bash hand over to zsh (`NO_ZSH=1 bash` to opt out).
+- To keep history across rebuilt workspaces, set `DOTFILES_HISTDIR` to a folder that survives, in `~/.dotfiles_options.local`.

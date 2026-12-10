@@ -6,3 +6,17 @@
 [user]
 	name = Benedetta Cevoli
 	email = benedetta.cevoli@artificialy.com
+[pull]
+	rebase = true          # no merge bubbles on git pull
+[rebase]
+	autoStash = true       # stash/unstash uncommitted work around a rebase
+[push]
+	autoSetupRemote = true # first push of a new branch just works (git >= 2.37)
+[fetch]
+	prune = true           # drop deleted remote branches
+[init]
+	defaultBranch = main
+[rerere]
+	enabled = true         # remember how you resolved a conflict
+[diff]
+	colorMoved = zebra     # moved code shown differently from changed code

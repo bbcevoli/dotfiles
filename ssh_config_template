@@ -1,28 +1,36 @@
-# Copy to ~/.ssh/config and fill in your values.
-# chmod 600 ~/.ssh/config
+# Copy to ~/.ssh/config and fill in your values. chmod 600 ~/.ssh/config
+# Follows Confluence "SSH tips and tricks": keys live in Bitwarden, one file per
+# customer under ~/.ssh/config.d/, agent forwarding only where you need it.
 
-# ── Defaults ─────────────────────────────────────────────────────────────────
+# Must be the first line: per-customer host files
+Include config.d/*.conf
+
+# ── Bitwarden SSH agent (laptop only) ─────────────────────────────────────────
+# Applies only if Bitwarden's socket exists, i.e. on your laptop. On a server
+# it's skipped and ssh uses the agent forwarded from your laptop.
+# macOS path below; Linux: ~/.bitwarden-ssh-agent.sock (deb/AppImage).
+Match exec "test -S ~/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
+    IdentityAgent ~/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock
+
+# ── Defaults for every host ───────────────────────────────────────────────────
 Host *
     ServerAliveInterval 60
     ServerAliveCountMax 3
-    AddKeysToAgent yes
-    IdentityFile ~/.ssh/id_ed25519
 
-# ── GPU server ───────────────────────────────────────────────────────────────
-Host gpu
-    HostName <server-ip-or-hostname>
-    User <your-username>
-    # Port forwarding for common ML tools (adjust ports as needed)
-    LocalForward 6006 localhost:6006   # TensorBoard
-    LocalForward 5000 localhost:5000   # MLflow
-    LocalForward 8888 localhost:8888   # Jupyter
-
-# ── Jump host (if server is behind a bastion) ────────────────────────────────
-# Host gpu
-#     HostName <internal-ip>
-#     User <your-username>
-#     ProxyJump bastion
+# ─────────────────────────────────────────────────────────────────────────────
+# Example ~/.ssh/config.d/customer1.conf (one file per customer):
 #
-# Host bastion
-#     HostName <bastion-ip>
+# Host customer1-*
+#     ForwardAgent yes        # only if you hop between these servers
+#
+# Host customer1-gpu
+#     HostName <server-ip-or-hostname>
 #     User <your-username>
+#     # Port forwarding for common ML tools (adjust ports as needed)
+#     LocalForward 6006 localhost:6006   # TensorBoard
+#     LocalForward 5000 localhost:5000   # MLflow
+#     LocalForward 8888 localhost:8888   # Jupyter
+#
+# Behind a bastion:
+# Host customer1-gpu
+#     ProxyJump customer1-bastion

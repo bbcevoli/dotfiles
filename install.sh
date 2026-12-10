@@ -32,6 +32,7 @@ symlink p10k.zsh     .p10k.zsh
 symlink gitconfig    .gitconfig
 symlink tmux.conf    .tmux.conf
 symlink inputrc      .inputrc
+symlink shell_options.sh .dotfiles_options.sh
 
 if command -v zsh &>/dev/null; then
 
@@ -98,6 +99,19 @@ EOF
     success "fzf installed"
 else
     skip "fzf already installed"
+fi
+
+# ── Hand interactive bash over to zsh ─────────────────────────────────────────
+# For workspaces where you can't change the login shell (chsh). Only for
+# interactive terminals; set NO_ZSH=1 to stay in bash.
+
+BASHRC="$HOME/.bashrc"
+ZSH_MARKER="# dotfiles: switch to zsh"
+if [ "$(basename "${SHELL:-}")" != zsh ] && ! grep -q "$ZSH_MARKER" "$BASHRC" 2>/dev/null; then
+    printf '\n%s\n[[ $- == *i* ]] && [ -t 1 ] && [ -z "${NO_ZSH:-}${CLAUDECODE:-}" ] && command -v zsh >/dev/null && exec zsh -l\n' "$ZSH_MARKER" >> "$BASHRC"
+    success "bash will hand over to zsh (NO_ZSH=1 bash to opt out)"
+else
+    skip "zsh handover not needed"
 fi
 
 else

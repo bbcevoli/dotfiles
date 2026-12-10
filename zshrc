@@ -18,6 +18,7 @@ plugins=(
   zsh-history-substring-search
   fzf-tab
   you-should-use
+  sudo extract copypath dirhistory
 )
 
 source $ZSH/oh-my-zsh.sh

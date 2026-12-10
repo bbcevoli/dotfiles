@@ -1,7 +1,6 @@
 # dotfiles
 
-Personal shell configuration for macOS and Linux servers, including restricted
-workspaces with no internet access.
+Personal shell configuration for macOS and Linux servers.
 
 ## Install
 

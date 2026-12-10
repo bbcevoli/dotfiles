@@ -22,7 +22,7 @@ The repo is expected at `~/git/dotfiles`. If it lives elsewhere, set
 | Branch | Use it for | How plugins are installed |
 |--------|-----------|---------------------------|
 | `main` | Your own machines, internet access | Cloned from GitHub at install time |
-| `offline` | Restricted environments (e.g. client workspaces with no GitHub access) | Copied from `vendor/` (see `vendor/MANIFEST.md`) |
+| `offline` | Offline usage | Copied from `vendor/` (see `vendor/MANIFEST.md`) |
 
 Apart from `install.sh` and `vendor/`, both branches carry the same files: commit
 changes to both.
@@ -88,7 +88,7 @@ Aliases that change how core commands behave (`rm -i`, `cp -i`, `mv -i`,
 `cd` → zoxide, `cat` → bat, `which`) are only set in interactive terminals, so
 coding agents (Claude Code, Copilot CLI, ...) get plain commands.
 
-## Restricted and throwaway workspaces
+## Offline and throwaway workspaces
 
 - Use the `offline` branch: nothing is downloaded during install.
 - If `chsh` isn't allowed, `install.sh` makes interactive bash hand over to zsh (`NO_ZSH=1 bash` to opt out).

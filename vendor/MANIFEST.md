@@ -11,6 +11,6 @@ All sources cloned with `--depth=1` on 2026-06-09.
 | plugins/zsh-history-substring-search/ | https://github.com/zsh-users/zsh-history-substring-search | |
 | plugins/you-should-use/ | https://github.com/MichaelAquilina/zsh-you-should-use | |
 | plugins/fzf-tab/ | https://github.com/Aloxaf/fzf-tab | |
-| fzf/ | https://github.com/junegunn/fzf | v0.73.1 linux_amd64 binary in bin/fzf |
+| fzf/ | https://github.com/junegunn/fzf | v0.73.1 linux_amd64 binary in bin/fzf (sha256-checked against the release checksums; force-added because fzf's own .gitignore excludes it) |
 
 zoxide was dropped — install via package manager if needed.

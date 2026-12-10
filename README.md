@@ -7,7 +7,7 @@ Personal shell configuration for macOS and Linux servers.
 ```bash
 git clone https://github.com/bbcevoli/dotfiles ~/git/dotfiles
 cd ~/git/dotfiles
-git checkout offline   # only for restricted environments, see below
+git checkout offline   # for offline envs
 bash install.sh
 ```
 

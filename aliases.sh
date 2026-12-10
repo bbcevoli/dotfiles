@@ -18,10 +18,12 @@ _dot_human() { [[ $- == *i* ]] && [ -t 1 ] && [ -z "${CLAUDECODE:-}" ] && [ "${T
 alias path='echo $PATH | tr ":" "\n"'
 
 alias cdg="cd ~/git"
-alias dot="cd ~/dotfiles"
-alias zrce='$EDITOR ~/dotfiles/zshrc'
-alias ale='$EDITOR ~/dotfiles/aliases.sh'
-alias dotup='cd ~/dotfiles && git pull && bash install.sh && source ~/.zshrc'
+# repo location; override with DOTFILES=... in ~/.dotfiles_options.local
+export DOTFILES="${DOTFILES:-$HOME/git/dotfiles}"
+alias dot='cd "$DOTFILES"'
+alias zrce='$EDITOR "$DOTFILES/zshrc"'
+alias ale='$EDITOR "$DOTFILES/aliases.sh"'
+alias dotup='cd "$DOTFILES" && git pull && bash install.sh && source ~/.zshrc'
 alias jp="jupyter lab"
 alias hn="hostname"
 alias mosh='mosh --predict=adaptive'    # smoother typing on laggy connections

@@ -5,8 +5,8 @@ Personal shell configuration for macOS and Linux servers.
 ## Install
 
 ```bash
-git clone https://github.com/bbcevoli/dotfiles ~/dotfiles
-cd ~/dotfiles
+git clone https://github.com/bbcevoli/dotfiles ~/git/dotfiles
+cd ~/git/dotfiles
 bash install.sh
 ```
 
